@@ -1,0 +1,39 @@
+/* Importando Playfair Display do Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap');
+
+footer {
+  text-align: center;
+  background: rgba(0, 0, 0, 0.45);       /* fundo escuro translúcido */
+  backdrop-filter: blur(12px);           /* efeito vidro premium */
+  -webkit-backdrop-filter: blur(12px);
+  color: #ffffff;                        /* branco puro para destaque */
+  z-index: 10;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;                      /* maior, presença visual */
+  letter-spacing: 1px;                    /* espaçamento elegante */
+  padding: 8px;                      /* bom espaçamento vertical */
+  animation: fadeUp 0.8s ease-in-out;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3); /* leve sombra sofisticada */
+}
+
+/* Footer texto interno */
+footer h1, 
+footer p, 
+footer span {
+  margin: 0;
+  font-weight: 700;
+  font-size: inherit;
+  color: inherit;
+}
+
+/* Animação suave de entrada */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
