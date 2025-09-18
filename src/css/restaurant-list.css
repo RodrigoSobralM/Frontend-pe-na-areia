@@ -1,0 +1,29 @@
+.rest-wrapper { padding: 12px 16px 90px; font-family: 'Inter', sans-serif; max-width: 720px; margin: 0 auto; }
+.rest-toolbar { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; position: sticky; top: 0; background: #fff; z-index: 5; padding-top: 4px; }
+.rest-search { width: 100%; padding: 12px 14px; border: 1px solid #e2e8f0; border-radius: 12px; outline: none; font-size: 0.95rem; transition: box-shadow .2s ease, border-color .2s ease; }
+.rest-search:focus { box-shadow: 0 0 0 4px rgba(37,99,235,0.12); border-color: #2563eb; }
+.rest-filters { display: flex; gap: 8px; }
+.chip.filter { background: #f8fafc; color: #0f172a; border: 1px solid #e2e8f0; cursor: pointer; transition: background .2s ease, border-color .2s ease, transform .06s ease; }
+.chip.filter:hover { background: #eef2ff; border-color: #c7d2fe; }
+.chip.filter.active { background: #eef2ff; color: #1d4ed8; border-color: #c7d2fe; }
+
+.rest-list { display: flex; flex-direction: column; gap: 12px; }
+.rest-card { display: flex; align-items: center; gap: 12px; width: 100%; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 6px 18px rgba(2,6,23,0.06); cursor: pointer; padding: 12px; transition: transform .06s ease, box-shadow .2s ease, border-color .2s ease; text-align: left; }
+.rest-card:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(2,6,23,0.08); }
+.rest-card:focus-visible { outline: none; box-shadow: 0 0 0 4px rgba(37,99,235,0.18); border-color: #c7d2fe; }
+.rest-card:active { transform: translateY(0); }
+.rest-img { width: 68px; height: 68px; border-radius: 12px; object-fit: cover; flex-shrink: 0; }
+.rest-info { display: flex; flex-direction: column; gap: 6px; }
+.rest-name { font-family: 'Inter', sans-serif; font-weight: 800; color: #0f172a; font-size: 1rem; letter-spacing: -0.01em; }
+.rest-meta { display: flex; align-items: center; gap: 8px; }
+.chip { display: inline-flex; align-items: center; padding: 6px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+.chip.eta { background: #eff6ff; color: #1d4ed8; }
+.chip.fee { background: #ecfdf5; color: #065f46; }
+
+.rest-empty { color: #64748b; padding: 12px; text-align: center; border: 1px dashed #e2e8f0; border-radius: 12px; }
+
+@media (min-width: 480px) {
+  .rest-img { width: 80px; height: 80px; }
+}
+
+

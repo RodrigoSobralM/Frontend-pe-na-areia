@@ -1,6 +1,11 @@
 header {
   position: sticky; /* fica sempre no topo, mas rola junto */
-  padding: 15px;
+  top: 0;
+  height: 64px; /* altura consistente para layout entre header e footer */
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
   background: rgba(255, 255, 255, 0.15);
   backdrop-filter: blur(8px);

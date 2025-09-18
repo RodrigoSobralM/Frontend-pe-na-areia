@@ -1,136 +1,26 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&display=swap');
 
 main {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  font-family: 'Poppins', sans-serif;
-  padding: 2rem;
-  transform: translateY(-20px);
+  align-items: stretch;
+  padding: 16px;
+  font-family: 'Inter', sans-serif;
 }
 
-/* Container do formulário */
-form {
-  background: rgba(255, 255, 255, 0.15);
-  padding: 2rem 2.5rem;
-  border-radius: 20px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  width: 100%;
-  max-width: 380px;
+main .h1main {
   display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  animation: fadeIn 0.8s ease-in-out;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
+  justify-content: center;
 }
 
 main h1 {
-  font-size: 18px;
-  font-weight: 500;
-  background: linear-gradient(135deg, #a2f4e6, #ffffff);
-  border-radius: 20px;
-  padding: 5px;
-  width: 300px;
-  text-align: center;
-  transform: translateY(-5px);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.01em;
+  margin: 4px 0 8px;
 }
 
-main h1 span {
-  color: #747bfb;
-  font-weight: bold;
-  transform: translateY(20px);
-}
+/* Espaçamento com a lista de restaurantes */
+main + .rest-list, .rest-list { margin-top: 8px; }
 
-label {
-  display: flex;
-  flex-direction: column;
-  font-weight: 600;
-  color: #fff;
-  font-size: 18px;
-  letter-spacing: 0.3px;
-}
-
-/* Custom select */
-.custom-select {
-  position: relative;
-  margin-top: 0.6rem;
-  cursor: pointer;
-  background: linear-gradient(135deg, #a2f4e6, #ffffff);
-  border-radius: 12px;
-  padding: 0.8rem 1rem;
-  color: #403c3ccb;;
-  font-family: 'Poppins', sans-serif;
-}
-
-.custom-select .selected {
-  user-select: none;
-}
-
-.custom-select .options {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  background: linear-gradient(135deg, #ff6b6b, #ffb86c);
-    border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-  margin-top: 0.2rem;
-  max-height: 200px;
-  overflow-y: auto;
-  z-index: 100;
-   font-weight: 700;
-
-}
-
-.custom-select .options li {
-  padding: 0.7rem 1rem;
-  list-style: none;
-  color: #ffffff;
-  font-weight: 600;
-  transition: background 0.2s;
-}
-
-.custom-select .options li:hover {
-  background: linear-gradient(135deg, #ff6b6b, #ffb86c);
-  color: #fff;
-}
-
-/* Botão */
-button {
-  padding: 0.9rem 1.2rem;
-  background: linear-gradient(135deg, #ff6b6b, #ffb86c);
-  color: #fff;
-  font-size: 1.3rem;
-  font-weight: bold;
-  border: none;
-  border-radius: 12px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-button:hover {
-  background: linear-gradient(135deg, #ffb86c, #ff6b6b);
-  transform: translateY(-2px) scale(1.03);
-  box-shadow: 0 6px 15px rgba(255, 107, 107, 0.4);
-}
-
-/* Responsividade */
-@media (max-width: 450px) {
-  form {
-    padding: 1.5rem;
-    border-radius: 16px;
-  }
-
-
-  .custom-select,
-  button {
-    font-size: 0.95rem;
-  }
-}

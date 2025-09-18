@@ -1,0 +1,236 @@
+.orders-container {
+  position: fixed; /* agora ocupa desde o topo, sem header nesta página */
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: calc(70px + 10px);
+  display: grid;
+  grid-template-rows: 1fr auto; /* painel único + CTA */
+  padding: 12px 16px;
+  font-family: 'Inter', sans-serif;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+/* Painel único com fundo sólido para evitar cortes visuais */
+.orders-panel { display: flex; flex-direction: column; align-items: center; gap: 12px; background: #ffffff; border: 1px solid #eef2f7; border-radius: 16px; box-shadow: 0 10px 24px rgba(2,6,23,0.06); padding: 16px; max-width: 440px; margin: 0 auto; }
+.orders-main { display: contents; }
+/* removido wrapper de scroll para voltar ao fluxo simples */
+
+.orders-header {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 8px 0;
+}
+
+.orders-title-wrap { display: flex; flex-direction: column; gap: 4px; }
+
+.orders-title { font-size: 1.3rem; font-weight: 800; color: #0f172a; letter-spacing: -0.01em; }
+
+.orders-subtitle { display: none; }
+
+.orders-help {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #f1f5f9;
+  color: #0f172a;
+  border: 1px solid #e2e8f0;
+  cursor: pointer;
+  transition: transform .15s ease, background .2s ease;
+}
+
+.orders-help:hover { background: #e2e8f0; transform: translateY(-1px); }
+.orders-help:active { transform: translateY(0); }
+
+/* Timeline */
+.orders-timeline {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 440px;
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.order-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  flex: 1;
+}
+
+.order-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #e5e5e5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: #777;
+  transition: all 0.3s ease;
+  z-index: 2;
+}
+
+.order-icon.active {
+  background: #2563eb;
+  color: #fff;
+  transform: scale(1.1);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.3);
+}
+
+.order-label {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: #999;
+  text-align: center;
+}
+
+.order-label.active { color: #2563eb; font-weight: 600; }
+
+.order-line {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  height: 3px;
+  width: 100%;
+  background: #e5e5e5;
+  z-index: 1;
+}
+
+.order-line.active { background: #2563eb; transition: background 0.4s ease; }
+
+/* Card do pedido */
+.order-card {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 14px 16px;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: 0 10px 24px rgba(2, 6, 23, 0.06);
+  border: 1px solid #eef2f7;
+  margin-bottom: 12px;
+}
+.order-card.minimal { align-items: flex-start; }
+.order-card.minimal .order-info { width: 100%; }
+.order-total { margin-top: 6px; font-weight: 800; color: #0f172a; display: inline-block; }
+
+/* ETA minimal */
+.eta-card { display: none; }
+.eta-inline { width: 100%; max-width: 420px; display: flex; align-items: baseline; gap: 8px; color: #64748b; margin-bottom: 8px; }
+.eta-time { font-size: 1rem; font-weight: 800; color: #0f172a; }
+.eta-bullet { opacity: 0.6; }
+.eta-status { color: #2563eb; font-weight: 700; }
+
+/* Courier card */
+.courier-card { width: 100%; max-width: 420px; background: #ffffff; border: 1px solid #eef2f7; box-shadow: 0 10px 24px rgba(2,6,23,0.06); border-radius: 16px; padding: 12px 16px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
+.courier-info { display: flex; align-items: center; gap: 12px; }
+.courier-avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+.courier-texts { display: flex; flex-direction: column; }
+.courier-name { font-weight: 700; color: #0f172a; }
+.courier-meta { display: inline-flex; align-items: center; gap: 6px; color: #64748b; font-size: 0.85rem; }
+
+.order-img {
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  object-fit: cover;
+  margin-right: 14px;
+}
+
+.order-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.order-name {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.order-desc {
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.order-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.order-qty { display: inline-flex; align-items: center; gap: 10px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 6px 10px; border-radius: 10px; }
+.qty-btn { width: 28px; height: 28px; border-radius: 8px; border: 1px solid #e2e8f0; background: #fff; cursor: pointer; font-size: 16px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; color: #0f172a; transition: background .2s ease, transform .1s ease; }
+.qty-btn:hover { background: #f1f5f9; }
+.qty-btn:active { transform: scale(0.95); }
+.order-price { font-weight: 800; color: #0f172a; font-size: 1rem; }
+
+/* Entrega */
+.delivery-box { width: 100%; max-width: 420px; background: #ffffff; border-radius: 16px; box-shadow: 0 10px 24px rgba(2, 6, 23, 0.06); border: 1px solid #eef2f7; padding: 16px; margin-bottom: 16px; }
+.delivery-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.eta-label { font-size: 0.8rem; color: #64748b; }
+.eta-time { font-size: 1.1rem; color: #0f172a; }
+.contact-btn { display: inline-flex; align-items: center; gap: 8px; border: 1px solid #e2e8f0; background: #0ea5e9; color: #fff; padding: 8px 12px; border-radius: 10px; cursor: pointer; transition: background .2s ease, transform .1s ease; }
+.contact-btn:hover { background: #0284c7; }
+.mini-map { position: relative; height: 120px; border-radius: 12px; background: linear-gradient(135deg, #c7d2fe 0%, #e0f2fe 100%); display: flex; align-items: flex-end; justify-content: flex-start; overflow: hidden; padding: 12px; }
+.mini-map-pin { position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; border-radius: 50%; background: #ef4444; color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 16px rgba(239, 68, 68, 0.35); }
+.mini-map-caption { font-size: 0.8rem; color: #0f172a; background: rgba(255,255,255,0.8); padding: 4px 8px; border-radius: 8px; }
+
+/* Status atual */
+.order-status-box {
+  margin-top: 8px;
+  width: 100%;
+  max-width: 420px;
+  padding: 16px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 10px 24px rgba(2, 6, 23, 0.06);
+  border: 1px solid #eef2f7;
+  text-align: center;
+}
+
+.order-status-box h3 {
+  font-size: 1rem;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.order-status-box p { font-size: 1.1rem; font-weight: 700; color: #2563eb; }
+
+/* Ações fixas acima do footer */
+.sticky-actions { align-self: center; width: 100%; max-width: 420px; padding-top: 8px; }
+.orders-cta { margin-top: 4px; }
+.btn-full { width: 100%; }
+.btn-primary { background: #16a34a; color: #fff; border: none; padding: 12px 14px; border-radius: 12px; font-weight: 700; cursor: pointer; box-shadow: 0 10px 20px rgba(22, 163, 74, 0.25); transition: transform .1s ease, background .2s ease; }
+.btn-primary:hover { background: #15803d; }
+.btn-primary:active { transform: translateY(1px); }
+.btn-primary[disabled], .btn-primary[aria-disabled] { background: #cbd5e1; box-shadow: none; cursor: not-allowed; }
+/* Imagem só em telas maiores para manter o mobile limpo */
+.order-img { display: none; }
+@media (min-width: 480px) {
+  .order-img { display: block; }
+  .sticky-actions { bottom: calc(70px + 16px); }
+}
+.btn-secondary { background: #f1f5f9; color: #0f172a; border: 1px solid #e2e8f0; padding: 12px 14px; border-radius: 12px; font-weight: 700; cursor: pointer; transition: transform .1s ease, background .2s ease; }
+.btn-secondary:hover { background: #e2e8f0; }
+.btn-secondary:active { transform: translateY(1px); }
+
+/* Responsivo */
+@media (min-width: 480px) {
+  .sticky-actions { bottom: calc(70px + 16px); }
+}
+
+/* Mobile: footer 60px */
+@media (max-width: 768px) {
+  .orders-container { bottom: calc(60px + 10px); }
+}
+
+/* Remove qualquer espaço visual com header e footer */
+.orders-container > *:first-child { margin-top: 0; }
+.orders-container > *:last-child { margin-bottom: 0; }

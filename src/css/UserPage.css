@@ -1,0 +1,110 @@
+.user-page {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: 'Inter', sans-serif;
+  color: #111827;
+  box-sizing: border-box; /* garante que padding não quebre a largura */
+}
+
+
+/* Header */
+.user-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.user-avatar img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.user-info h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.user-info p {
+  margin: 2px 0 0;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+/* Status / pontos */
+.user-status {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.status-card {
+  background: #fff;
+  flex: 1;
+  margin-right: 10px;
+  padding: 15px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+  transition: transform 0.2s ease;
+}
+
+.status-card:last-child {
+  margin-right: 0;
+}
+
+.status-card:hover {
+  transform: translateY(-3px);
+}
+
+.status-card h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.status-card p {
+  margin: 5px 0 0;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+/* Menu do usuário */
+.user-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  align-items: center; /* <-- centraliza os .menu-item no eixo horizontal */
+  width: 100%;
+}
+
+
+.menu-item {
+  width: 100%;
+  max-width: 360px;   /* ajusta para a largura que você quer */
+  box-sizing: border-box; /* inclui padding dentro da largura */
+  background: #ffffffc9;
+  padding: 15px 20px;
+  border-radius: 15px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+  margin: 0; /* remove margens laterais indesejadas */
+  float: none; /* garante que não esteja flutuando */
+  display: block;
+}
+
+.menu-item:hover {
+  transform: translateY(-2px);
+  background: #f3f4f6;
+}
+
+.menu-item .icon {
+  font-size: 24px;
+  color: #4f46e5;
+}
