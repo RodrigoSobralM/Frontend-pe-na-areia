@@ -6,7 +6,6 @@ function Main() {
     <main>
       <div className="h1main">
         <h1>
-          <span>Escolha um restaurante</span>
         </h1>
       </div>
 
